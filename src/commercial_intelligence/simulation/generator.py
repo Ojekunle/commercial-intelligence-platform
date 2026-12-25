@@ -11,7 +11,6 @@ from commercial_intelligence.config import (
 
 
 class RetailDataGenerator:
-
     def __init__(self, config: ProjectConfig):
         self.config = config
         self.rng = np.random.default_rng(config.seed)
@@ -28,48 +27,44 @@ class RetailDataGenerator:
         margin = self.rng.uniform(0.20, 0.60, size=n)
         base_price = unit_cost / (1 - margin)
 
-        return pd.DataFrame({
-            "product_id": [f"P{i:06d}" for i in range(1, n + 1)],
-            "category": self.rng.choice(
-                self.config.categories, size=n
-            ),
-            "unit_cost_eur": unit_cost.round(2),
-            "base_price_eur": base_price.round(2),
-            "price_elasticity": self.rng.uniform(
-                -3.0, -0.5, size=n
-            ).round(3),
-            "base_daily_demand": self.rng.integers(
-                5, 100, size=n
-            ),
-        })
+        return pd.DataFrame(
+            {
+                "product_id": [f"P{i:06d}" for i in range(1, n + 1)],
+                "category": self.rng.choice(self.config.categories, size=n),
+                "unit_cost_eur": unit_cost.round(2),
+                "base_price_eur": base_price.round(2),
+                "price_elasticity": self.rng.uniform(-3.0, -0.5, size=n).round(3),
+                "base_daily_demand": self.rng.integers(5, 100, size=n),
+            }
+        )
 
     def generate_markets(self) -> pd.DataFrame:
-        return pd.DataFrame([
-            {
-                "market_id": code,
-                "country": market.name,
-                "currency": market.currency,
-            }
-            for code, market in self.config.markets.items()
-        ])
+        return pd.DataFrame(
+            [
+                {
+                    "market_id": code,
+                    "country": market.name,
+                    "currency": market.currency,
+                }
+                for code, market in self.config.markets.items()
+            ]
+        )
 
     def generate_customers(self) -> pd.DataFrame:
         n = self.config.simulation.n_customers
 
-        return pd.DataFrame({
-            "customer_id": [f"C{i:07d}" for i in range(1, n + 1)],
-            "market_id": self.rng.choice(
-                list(self.config.markets), size=n
-            ),
-            "segment": self.rng.choice(
-                ["Budget", "Regular", "Premium"],
-                size=n,
-                p=[0.35, 0.45, 0.20],
-            ),
-            "price_sensitivity": self.rng.beta(
-                2, 2, size=n
-            ).round(3),
-        })
+        return pd.DataFrame(
+            {
+                "customer_id": [f"C{i:07d}" for i in range(1, n + 1)],
+                "market_id": self.rng.choice(list(self.config.markets), size=n),
+                "segment": self.rng.choice(
+                    ["Budget", "Regular", "Premium"],
+                    size=n,
+                    p=[0.35, 0.45, 0.20],
+                ),
+                "price_sensitivity": self.rng.beta(2, 2, size=n).round(3),
+            }
+        )
 
     def save_dataset(
         self,

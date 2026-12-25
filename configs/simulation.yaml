@@ -38,3 +38,46 @@ categories:
 output:
   directory: data/bronze
   format: parquet
+
+
+competitor_strategies:
+  - id: COMP001
+    strategy: aggressive_discounter
+    price_factor: 0.99
+    reaction_probability: 0.90
+    reaction_delay_days: 1
+    min_margin: 0.10
+
+  - id: COMP002
+    strategy: price_matcher
+    price_factor: 1.00
+    reaction_probability: 0.80
+    reaction_delay_days: 2
+    min_margin: 0.15
+
+  - id: COMP003
+    strategy: premium_retailer
+    price_factor: 1.15
+    reaction_probability: 0.30
+    reaction_delay_days: 3
+    min_margin: 0.25
+
+  - id: COMP004
+    strategy: market_follower
+    price_factor: 1.00
+    reaction_probability: 0.70
+    reaction_delay_days: 2
+    min_margin: 0.15
+
+  - id: COMP005
+    strategy: independent_retailer
+    price_factor: 1.05
+    reaction_probability: 0.00
+    reaction_delay_days: 0
+    min_margin: 0.20
+
+pricing:
+  max_daily_price_change: 0.10
+  min_margin: 0.15
+  promotion_probability: 0.05
+  missing_observation_probability: 0.08
