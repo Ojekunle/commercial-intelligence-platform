@@ -1,0 +1,40 @@
+seed: 42
+
+simulation:
+  start_date: "2025-01-01"
+  end_date: "2026-12-31"
+  n_products: 500
+  n_customers: 10000
+  n_competitors: 5
+
+markets:
+  DE:
+    name: Germany
+    currency: EUR
+  AT:
+    name: Austria
+    currency: EUR
+  FR:
+    name: France
+    currency: EUR
+  IT:
+    name: Italy
+    currency: EUR
+  BE:
+    name: Belgium
+    currency: EUR
+  CH:
+    name: Switzerland
+    currency: CHF
+
+categories:
+  - Skincare
+  - Supplements
+  - Personal Care
+  - Oral Care
+  - Baby Care
+  - Medical Devices
+
+output:
+  directory: data/bronze
+  format: parquet
