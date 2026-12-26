@@ -29,3 +29,5 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+[project.scripts]
+commercial-intelligence = "commercial_intelligence.cli:main"
