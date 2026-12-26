@@ -20,16 +20,8 @@ class InventoryEngine:
 
         self.n_items = len(self.base)
 
-        market_multipliers = {
-            "DE": 1.00,
-            "AT": 0.25,
-            "FR": 0.75,
-            "IT": 0.60,
-            "BE": 0.20,
-            "CH": 0.30,
-        }
-
-        market_effect = self.base["market_id"].map(market_multipliers).fillna(1.0).to_numpy()
+        # Market assumptions from validated configuration.
+        market_effect = self.base["market_id"].map(config.market_demand_multipliers).to_numpy()
 
         self.daily_demand_estimate = self.base["base_daily_demand"].to_numpy() * market_effect
 
@@ -101,8 +93,7 @@ class InventoryEngine:
 
         self.stock -= units_sold
 
-        # Include outstanding purchase orders to avoid
-        # ordering the same inventory repeatedly.
+        # Account for outstanding purchase orders.
         inventory_position = self.stock + self.on_order
 
         reorder = inventory_position <= self.reorder_points

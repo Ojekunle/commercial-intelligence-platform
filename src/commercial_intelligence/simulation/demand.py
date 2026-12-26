@@ -34,16 +34,8 @@ class DemandEngine:
 
         self.cross_elasticity = self.base["product_id"].map(cross_elasticity).to_numpy()
 
-        market_multipliers = {
-            "DE": 1.00,
-            "AT": 0.25,
-            "FR": 0.75,
-            "IT": 0.60,
-            "BE": 0.20,
-            "CH": 0.30,
-        }
-
-        self.market_effect = self.base["market_id"].map(market_multipliers).fillna(1.0).to_numpy()
+        # Market assumptions from validated configuration.
+        self.market_effect = self.base["market_id"].map(config.market_demand_multipliers).to_numpy()
 
         # Negative Binomial overdispersion.
         self.dispersion = 0.20
@@ -76,6 +68,7 @@ class DemandEngine:
     ) -> np.ndarray:
 
         own_prices = np.asarray(own_prices, dtype=float)
+
         competitor_prices = np.asarray(
             competitor_prices,
             dtype=float,

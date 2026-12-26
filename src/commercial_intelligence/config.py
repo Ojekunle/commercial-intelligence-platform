@@ -29,6 +29,7 @@ class SimulationSettings(StrictModel):
 class MarketSettings(StrictModel):
     name: str
     currency: Literal["EUR", "CHF"]
+    demand_multiplier: float = Field(gt=0, allow_inf_nan=False)
 
 
 class OutputSettings(StrictModel):
@@ -38,6 +39,7 @@ class OutputSettings(StrictModel):
 
 class CompetitorSettings(StrictModel):
     id: str
+
     strategy: Literal[
         "aggressive_discounter",
         "price_matcher",
@@ -45,6 +47,7 @@ class CompetitorSettings(StrictModel):
         "market_follower",
         "independent_retailer",
     ]
+
     price_factor: float = Field(gt=0)
     reaction_probability: float = Field(ge=0, le=1)
     reaction_delay_days: int = Field(ge=0)
@@ -54,6 +57,7 @@ class CompetitorSettings(StrictModel):
     def validate_reaction(self):
         if self.reaction_probability > 0 and self.reaction_delay_days == 0:
             raise ValueError("Reactive competitors require at least one day of delay")
+
         return self
 
 
@@ -73,6 +77,10 @@ class ProjectConfig(StrictModel):
     competitor_strategies: list[CompetitorSettings] = Field(min_length=1)
     pricing: PricingSettings
 
+    @property
+    def market_demand_multipliers(self) -> dict[str, float]:
+        return {code: market.demand_multiplier for code, market in self.markets.items()}
+
     @model_validator(mode="after")
     def validate_competitors(self):
         if len(self.competitor_strategies) != self.simulation.n_competitors:
@@ -89,6 +97,7 @@ class ProjectConfig(StrictModel):
 def load_config(
     path: str | Path = "configs/simulation.yaml",
 ) -> ProjectConfig:
+
     config_path = PROJECT_ROOT / path
 
     with config_path.open("r", encoding="utf-8") as file:

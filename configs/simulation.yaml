@@ -11,21 +11,27 @@ markets:
   DE:
     name: Germany
     currency: EUR
+    demand_multiplier: 1.00
   AT:
     name: Austria
     currency: EUR
+    demand_multiplier: 0.25
   FR:
     name: France
     currency: EUR
+    demand_multiplier: 0.75
   IT:
     name: Italy
     currency: EUR
+    demand_multiplier: 0.60
   BE:
     name: Belgium
     currency: EUR
+    demand_multiplier: 0.20
   CH:
     name: Switzerland
     currency: CHF
+    demand_multiplier: 0.30
 
 categories:
   - Skincare
@@ -38,7 +44,6 @@ categories:
 output:
   directory: data/bronze
   format: parquet
-
 
 competitor_strategies:
   - id: COMP001
