@@ -44,19 +44,19 @@ class DemandEngine:
 
         weekly_factors = np.array(
             [
-                1.10,  # Monday
-                1.05,  # Tuesday
-                1.00,  # Wednesday
-                1.00,  # Thursday
-                1.10,  # Friday
-                0.90,  # Saturday
-                0.85,  # Sunday
+                1.10,
+                1.05,
+                1.00,
+                1.00,
+                1.10,
+                0.90,
+                0.85,
             ]
         )
 
-        weekly = weekly_factors[date.dayofweek]
+        weekly = weekly_factors[date.day_of_week]
 
-        annual = 1 + 0.15 * np.cos(2 * np.pi * (date.dayofyear - 15) / 365.25)
+        annual = 1 + 0.15 * np.cos(2 * np.pi * (date.day_of_year - 15) / 365.25)
 
         return float(weekly * annual)
 

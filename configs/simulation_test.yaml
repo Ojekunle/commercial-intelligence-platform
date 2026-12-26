@@ -1,0 +1,88 @@
+seed: 42
+
+simulation:
+  start_date: "2025-01-01"
+  end_date: "2025-01-31"
+  n_products: 20
+  n_customers: 1000
+  n_competitors: 5
+
+markets:
+  DE:
+    name: Germany
+    currency: EUR
+    demand_multiplier: 1.00
+  AT:
+    name: Austria
+    currency: EUR
+    demand_multiplier: 0.25
+  FR:
+    name: France
+    currency: EUR
+    demand_multiplier: 0.75
+  IT:
+    name: Italy
+    currency: EUR
+    demand_multiplier: 0.60
+  BE:
+    name: Belgium
+    currency: EUR
+    demand_multiplier: 0.20
+  CH:
+    name: Switzerland
+    currency: CHF
+    demand_multiplier: 0.30
+
+categories:
+  - Skincare
+  - Supplements
+  - Personal Care
+  - Oral Care
+  - Baby Care
+  - Medical Devices
+
+output:
+  directory: data/bronze
+  format: parquet
+
+competitor_strategies:
+  - id: COMP001
+    strategy: aggressive_discounter
+    price_factor: 0.99
+    reaction_probability: 0.90
+    reaction_delay_days: 1
+    min_margin: 0.10
+
+  - id: COMP002
+    strategy: price_matcher
+    price_factor: 1.00
+    reaction_probability: 0.80
+    reaction_delay_days: 2
+    min_margin: 0.15
+
+  - id: COMP003
+    strategy: premium_retailer
+    price_factor: 1.15
+    reaction_probability: 0.30
+    reaction_delay_days: 3
+    min_margin: 0.25
+
+  - id: COMP004
+    strategy: market_follower
+    price_factor: 1.00
+    reaction_probability: 0.70
+    reaction_delay_days: 2
+    min_margin: 0.15
+
+  - id: COMP005
+    strategy: independent_retailer
+    price_factor: 1.05
+    reaction_probability: 0.00
+    reaction_delay_days: 0
+    min_margin: 0.20
+
+pricing:
+  max_daily_price_change: 0.10
+  min_margin: 0.15
+  promotion_probability: 0.05
+  missing_observation_probability: 0.08

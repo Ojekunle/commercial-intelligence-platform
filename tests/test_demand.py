@@ -134,7 +134,7 @@ def test_missing_true_competitor_price(engine, prices):
 
 
 def test_reproducibility():
-    config = load_config()
+    config = load_config("configs/simulation_test.yaml")
     products = RetailDataGenerator(config).generate_products()
 
     first = DemandEngine(config, products)

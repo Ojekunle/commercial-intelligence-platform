@@ -9,7 +9,7 @@ from commercial_intelligence.simulation.sales import SalesEngine
 
 @pytest.fixture
 def engine():
-    config = load_config()
+    config = load_config("configs/simulation_test.yaml")
     products = RetailDataGenerator(config).generate_products()
     return SalesEngine(config, products)
 

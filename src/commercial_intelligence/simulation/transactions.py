@@ -12,27 +12,32 @@ class TransactionEngine:
     ):
         self.config = config
         self.rng = np.random.default_rng(config.seed + 5)
-
-        self.customers = customers.copy()
         self.order_counter = 0
 
+        required_columns = {
+            "customer_id",
+            "market_id",
+            "segment",
+            "price_sensitivity",
+            "acquisition_date",
+            "purchase_propensity",
+            "preferred_category",
+            "churn_date",
+        }
+
+        if not required_columns.issubset(customers.columns):
+            raise ValueError("Missing required customer columns")
+
+        if not customers["customer_id"].is_unique:
+            raise ValueError("Customer IDs must be unique")
+
         self.market_customers = {}
-        self.customer_weights = {}
 
         for market in config.markets:
-            group = self.customers.loc[self.customers["market_id"] == market].copy()
+            group = customers.loc[customers["market_id"] == market].reset_index(drop=True)
 
             if group.empty:
                 raise ValueError(f"No customers available in market {market}")
-
-            self.market_customers[market] = group["customer_id"].to_numpy()
-
-            # Persistent differences in customer purchasing activity.
-            activity = self.rng.lognormal(
-                mean=0,
-                sigma=0.8,
-                size=len(group),
-            )
 
             segment_multiplier = (
                 group["segment"]
@@ -46,9 +51,147 @@ class TransactionEngine:
                 .to_numpy()
             )
 
-            weights = activity * segment_multiplier
+            self.market_customers[market] = {
+                "customer_id": group["customer_id"].to_numpy(),
+                "acquisition_date": pd.to_datetime(group["acquisition_date"]).to_numpy(
+                    dtype="datetime64[D]"
+                ),
+                "churn_date": pd.to_datetime(group["churn_date"]).to_numpy(dtype="datetime64[D]"),
+                "weights": (group["purchase_propensity"].to_numpy() * segment_multiplier),
+                "preferred_category": (group["preferred_category"].to_numpy()),
+                "price_sensitivity": (group["price_sensitivity"].to_numpy()),
+            }
 
-            self.customer_weights[market] = weights / weights.sum()
+    def _active_customers(
+        self,
+        market: str,
+        date: pd.Timestamp,
+    ) -> dict:
+
+        customers = self.market_customers[market]
+
+        current_date = np.datetime64(date.date(), "D")
+
+        acquired = customers["acquisition_date"] <= current_date
+
+        not_churned = np.isnat(customers["churn_date"]) | (customers["churn_date"] > current_date)
+
+        active = acquired & not_churned
+
+        if not active.any():
+            raise ValueError(f"No active customers in {market} on {date.date()}")
+
+        return {key: values[active] for key, values in customers.items()}
+
+    def _generate_basket_sizes(
+        self,
+        total_units: int,
+    ) -> np.ndarray:
+
+        if total_units == 0:
+            return np.array([], dtype=np.int64)
+
+        possible_sizes = np.arange(1, 7)
+
+        probabilities = np.array(
+            [
+                0.20,
+                0.25,
+                0.25,
+                0.15,
+                0.10,
+                0.05,
+            ]
+        )
+
+        # Sample in batches instead of one basket at a time.
+        batch_size = max(
+            32,
+            int(np.ceil(total_units / 2.85 * 1.15)),
+        )
+
+        batches = []
+        remaining = total_units
+
+        while remaining > 0:
+            sizes = self.rng.choice(
+                possible_sizes,
+                size=batch_size,
+                p=probabilities,
+            )
+
+            cumulative = np.cumsum(sizes)
+
+            if cumulative[-1] >= remaining:
+                cutoff = np.searchsorted(
+                    cumulative,
+                    remaining,
+                    side="left",
+                )
+
+                sizes = sizes[: cutoff + 1].copy()
+
+                sizes[-1] -= sizes.sum() - remaining
+
+                batches.append(sizes)
+                break
+
+            batches.append(sizes)
+            remaining -= int(cumulative[-1])
+
+        return np.concatenate(batches)
+
+    def _assign_customers(
+        self,
+        active: dict,
+        basket_categories: np.ndarray,
+        basket_prices: np.ndarray,
+    ) -> np.ndarray:
+
+        selected = np.empty(
+            len(basket_categories),
+            dtype=active["customer_id"].dtype,
+        )
+
+        # Relative basket unit-price rank within the market-day.
+        price_rank = pd.Series(basket_prices).rank(pct=True).to_numpy()
+
+        price_bands = np.minimum(
+            (price_rank * 5).astype(int),
+            4,
+        )
+
+        for category in np.unique(basket_categories):
+            category_affinity = np.where(
+                active["preferred_category"] == category,
+                3.0,
+                1.0,
+            )
+
+            for band in range(5):
+                mask = (basket_categories == category) & (price_bands == band)
+
+                n_orders = int(mask.sum())
+
+                if n_orders == 0:
+                    continue
+
+                relative_price = (band + 0.5) / 5
+
+                price_effect = np.exp(-2.0 * active["price_sensitivity"] * relative_price)
+
+                weights = active["weights"] * category_affinity * price_effect
+
+                probabilities = weights / weights.sum()
+
+                selected[mask] = self.rng.choice(
+                    active["customer_id"],
+                    size=n_orders,
+                    replace=True,
+                    p=probabilities,
+                )
+
+        return selected
 
     def step(
         self,
@@ -58,7 +201,7 @@ class TransactionEngine:
 
         date = pd.Timestamp(date).normalize()
 
-        required_columns = [
+        required_columns = {
             "product_id",
             "market_id",
             "category",
@@ -66,9 +209,9 @@ class TransactionEngine:
             "selling_price_eur",
             "unit_cost_eur",
             "units_sold",
-        ]
+        }
 
-        if not set(required_columns).issubset(sales.columns):
+        if not required_columns.issubset(sales.columns):
             raise ValueError("Missing required sales columns")
 
         if not pd.to_datetime(sales["date"]).eq(date).all():
@@ -110,42 +253,45 @@ class TransactionEngine:
             if market_sales.empty:
                 continue
 
-            # Expand aggregate quantities into individual units.
+            active = self._active_customers(market, date)
+
             unit_indices = np.repeat(
                 np.arange(len(market_sales)),
                 market_sales["units_sold"].to_numpy(dtype=np.int64),
             )
 
-            # Randomise product ordering before constructing baskets.
             self.rng.shuffle(unit_indices)
 
-            total_units = len(unit_indices)
-
-            # Target average basket size of approximately 3 units.
-            basket_sizes = []
-            remaining = total_units
-
-            while remaining > 0:
-                size = int(
-                    self.rng.choice(
-                        [1, 2, 3, 4, 5, 6],
-                        p=[0.20, 0.25, 0.25, 0.15, 0.10, 0.05],
-                    )
-                )
-
-                size = min(size, remaining)
-
-                basket_sizes.append(size)
-                remaining -= size
+            basket_sizes = self._generate_basket_sizes(len(unit_indices))
 
             n_orders = len(basket_sizes)
 
-            # Customers can place multiple orders.
-            selected_customers = self.rng.choice(
-                self.market_customers[market],
-                size=n_orders,
-                replace=True,
-                p=self.customer_weights[market],
+            basket_starts = np.concatenate(
+                [
+                    [0],
+                    np.cumsum(basket_sizes)[:-1],
+                ]
+            )
+
+            # First product defines the basket's anchor category.
+            anchor_indices = unit_indices[basket_starts]
+
+            basket_categories = market_sales["category"].to_numpy()[anchor_indices]
+
+            unit_prices = market_sales["selling_price_eur"].to_numpy()[unit_indices]
+
+            basket_prices = (
+                np.add.reduceat(
+                    unit_prices,
+                    basket_starts,
+                )
+                / basket_sizes
+            )
+
+            selected_customers = self._assign_customers(
+                active,
+                basket_categories,
+                basket_prices,
             )
 
             order_ids = [
@@ -180,7 +326,6 @@ class TransactionEngine:
                 basket_sizes,
             )
 
-            # Combine repeated products within the same order.
             frame = (
                 frame.groupby(
                     [

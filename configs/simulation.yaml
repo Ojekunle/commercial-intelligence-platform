@@ -4,7 +4,7 @@ simulation:
   start_date: "2025-01-01"
   end_date: "2026-12-31"
   n_products: 500
-  n_customers: 10000
+  n_customers: 1000000
   n_competitors: 5
 
 markets:

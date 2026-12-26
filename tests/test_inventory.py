@@ -202,7 +202,7 @@ def test_invalid_date_sequence(engine):
 
 
 def test_reproducibility():
-    config = load_config()
+    config = load_config("configs/simulation_test.yaml")
     products = RetailDataGenerator(config).generate_products()
 
     first = InventoryEngine(config, products)
