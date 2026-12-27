@@ -4,9 +4,9 @@ version = "0.1.0"
 description = "End-to-end commercial intelligence and agentic AI platform"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "numpy>=2.5.5",
-    "pandas>=3.1.2",
-    "pyarrow>=27.0.0",
+    "numpy>=2.0,<2.4",
+    "pandas>=2.2,<3",
+    "pyarrow>=11,<25",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
 ]

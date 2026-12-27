@@ -16,7 +16,7 @@ def writer(tmp_path):
 
 def make_data(date, quantity=10):
 
-    return pd.DataFrame(
+    data = pd.DataFrame(
         {
             "product_id": ["P000001", "P000002"],
             "market_id": ["DE", "FR"],
@@ -24,6 +24,10 @@ def make_data(date, quantity=10):
             "quantity": [quantity, quantity + 5],
         }
     )
+
+    data["date"] = data["date"].astype("datetime64[ms]")
+
+    return data
 
 
 def test_master_dataset(writer, tmp_path):
