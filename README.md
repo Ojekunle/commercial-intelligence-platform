@@ -782,70 +782,73 @@ business logic, AI orchestration and persistence.
 
 ## 15. Quick Start
 
-The local demonstration does not require Databricks,
-a paid LLM API or external cloud infrastructure.
+The local demonstration runs on bundled synthetic snapshots. No Databricks
+account, paid LLM API, employer data or cloud server is needed.
 
-### Prerequisites
+### Option A — Docker (recommended for reviewers)
 
-- Python 3.12
-- uv
-- Ollama
-- Bash
-- curl
-
-### Clone the Repository
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+on macOS or Windows, or Docker Engine with Compose v2 on Linux.
+On Windows use a Bash shell such as WSL2 with Docker integration.
+Start Docker, then run:
 
 ```bash
 git clone https://github.com/Ojekunle/commercial-intelligence-platform.git
 cd commercial-intelligence-platform
+bash scripts/run_demo_docker.sh
 ```
 
-### Install Dependencies
+Open **http://127.0.0.1:8501** when startup and the automated API checks pass.
+
+The launcher builds the existing dependency-locked application image, starts
+Ollama, downloads Qwen 2.5 3B and BGE-M3 when missing, initializes the bundled
+data, and starts the API and Streamlit. It checks backend health, API key
+authentication, coverage and disabled price execution.
+
+Allow time and network access for the initial image and model downloads.
+For comfortable CPU-only use, allow approximately 16 GB of host RAM and
+25 GB free disk space (planning estimates; actual requirements vary).
+On Apple Silicon, Option B may be faster because native Ollama can use Metal.
+The Python dependency versions are locked; Docker base images and Ollama
+model tags can change. This demo uses a single inference worker.
+
+```bash
+bash scripts/run_demo_docker.sh status
+bash scripts/run_demo_docker.sh verify
+bash scripts/run_demo_docker.sh logs
+bash scripts/run_demo_docker.sh stop
+```
+
+If port 8501 is already occupied:
+
+```bash
+DEMO_PORT=8503 bash scripts/run_demo_docker.sh
+```
+
+Only Streamlit is exposed, bound to localhost. FastAPI and Ollama communicate
+over a private container network. A local API key is generated automatically
+in a Git-ignored file. Docker volumes retain models, policy vectors and
+approval/audit data between runs. This is a local demo, not a public service;
+each reviewer has their own local instance.
+
+### Option B — Native Python and Ollama
+
+Install Python 3.12, uv, Ollama, Bash and curl. Start Ollama and run:
 
 ```bash
 uv sync --locked
-```
-
-### Prepare Local AI Models
-
-Start Ollama and download the required models:
-
-```bash
 ollama pull qwen2.5:3b
 ollama pull bge-m3
+export COMMERCIAL_API_KEY="$(openssl rand -hex 32)"
+bash scripts/run_demo.sh
 ```
 
-### Launch the Application
+Open http://127.0.0.1:8501. The native API listens at
+http://127.0.0.1:8000; requests other than health require the API key.
+Press Ctrl+C to stop the native demo.
 
-```bash
-./scripts/run_demo.sh
-```
-
-The launch script prepares the bundled synthetic
-demonstration data, starts FastAPI and launches
-Streamlit.
-
-| Service | Address |
-|---|---|
-| Streamlit | http://127.0.0.1:8501 |
-| FastAPI documentation | http://127.0.0.1:8000/docs |
-| Health endpoint | http://127.0.0.1:8000/health |
-
-The application binds to localhost only.
-
-Press Ctrl+C to stop the demonstration.
-
-### Prepare Data Separately
-
-```bash
-uv run python scripts/setup_demo.py
-```
-
-The setup script preserves existing local datasets.
-
-The bundled data represents an evaluated synthetic
-snapshot and allows the application to run without
-repeating the full simulation or matching benchmark.
+The bundled data represents an evaluated synthetic snapshot, so neither
+quick-start option repeats the large simulation or matching benchmark.
 
 ---
 
@@ -996,7 +999,8 @@ commercial-intelligence-platform/
 │   └── pricing/
 ├── scripts/
 │   ├── setup_demo.py
-│   └── run_demo.sh
+│   ├── run_demo.sh
+│   └── run_demo_docker.sh
 ├── src/commercial_intelligence/
 │   ├── agent/
 │   ├── analytics/
@@ -1012,6 +1016,8 @@ commercial-intelligence-platform/
 │   ├── simulation/
 │   └── storage/
 ├── tests/
+├── Dockerfile
+├── compose.demo.yaml
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -1102,7 +1108,7 @@ prototype rather than an enterprise production deployment.
 - Durable recommendation storage.
 - Session isolation.
 - Agent evaluation and observability.
-- Containerized deployment.
+- Hosted container deployment with production security controls.
 - Continuous integration.
 - Operational monitoring.
 - Enterprise-scale persistence.
