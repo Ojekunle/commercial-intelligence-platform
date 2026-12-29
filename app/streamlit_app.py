@@ -11,6 +11,9 @@ API_URL = os.getenv(
 ).rstrip("/")
 
 
+API_KEY = os.getenv("COMMERCIAL_API_KEY", "")
+
+
 st.set_page_config(
     page_title="Commercial Intelligence",
     page_icon="📊",
@@ -32,6 +35,7 @@ def api_request(
             url=f"{API_URL}{endpoint}",
             json=payload,
             params=params,
+            headers={"X-API-Key": API_KEY},
             timeout=180.0,
         )
 

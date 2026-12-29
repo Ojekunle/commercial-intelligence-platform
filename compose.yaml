@@ -10,6 +10,7 @@ services:
 
     environment:
       OLLAMA_BASE_URL: http://host.docker.internal:11434
+      COMMERCIAL_API_KEY: "${COMMERCIAL_API_KEY:?API key required}"
 
     volumes:
       - governance_data:/app/artifacts/governance

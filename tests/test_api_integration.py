@@ -175,3 +175,29 @@ def test_invalid_decision(client):
 
 def test_invalid_status_filter(client):
     assert client.get("/approvals",params={"status":"unknown"}).status_code == 422
+
+
+@pytest.fixture(autouse=True)
+def configure_test_api_authentication(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    test_key = "integration-test-key-not-for-production"
+
+    monkeypatch.setenv(
+        "COMMERCIAL_API_KEY",
+        test_key,
+    )
+
+    original_init = TestClient.__init__
+
+    def authenticated_init(self, *args, **kwargs):
+        headers = dict(kwargs.get("headers") or {})
+        headers.setdefault("X-API-Key", test_key)
+        kwargs["headers"] = headers
+        original_init(self, *args, **kwargs)
+
+    monkeypatch.setattr(
+        TestClient,
+        "__init__",
+        authenticated_init,
+    )

@@ -1,8 +1,12 @@
+import os
+import secrets
+
 from contextlib import asynccontextmanager
 from threading import Lock
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -112,6 +116,43 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+
+@app.middleware("http")
+async def authenticate_api_request(
+    request: Request,
+    call_next,
+):
+
+    # Keep the health endpoint accessible to Docker.
+    if request.url.path == "/health":
+        return await call_next(request)
+
+    expected_key = os.getenv("COMMERCIAL_API_KEY", "")
+
+    if not expected_key.strip():
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "API authentication is not configured"
+            },
+        )
+
+    provided_key = request.headers.get("X-API-Key", "")
+
+    if not secrets.compare_digest(
+        provided_key.encode("utf-8"),
+        expected_key.encode("utf-8"),
+    ):
+        return JSONResponse(
+            status_code=401,
+            content={
+                "detail": "Invalid or missing API key"
+            },
+        )
+
+    return await call_next(request)
 
 
 @app.get("/health")
