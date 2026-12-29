@@ -1,0 +1,511 @@
+scenario,matching_status,listing_id,status,link_valid,price_valid,available,fresh,identity_verified,price_anomaly,eligible_for_pricing,reasons
+wrong_pack,rejected,H48B5E23A424F4BB96A9A3537,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,review,H39CE638AC5D6F7B18676A864,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HA8701F813AF14E3E597F0CA7,review,True,True,True,True,True,True,False,['Suspicious price ratio: 10.8387']
+wrong_size,rejected,HFB4545504A382617B7417192,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H9A2D0D551B7BBCAD010AB926,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H9102E1B73E167D5798778BC6,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H43E87EFC77411B1D6A0A6607,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,H278A77C81E3418E306A92EC4,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.2453']
+combined_noise,accepted,HBFE5ABC3B3115A0B6A20503A,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,HCD111941D427009D3A748BE7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,rejected,H9E02C58FFCDF7B2648F5C914,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H04F395E61A6BBF238C76E5D9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HC1ED9636F59BAEE0EFA9DDEC,valid,True,True,True,True,True,False,True,[]
+wrong_pack,review,HC34E391A4CA74A66302925D8,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,rejected,HB93517236863B5415BC0F00E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HEDEFCB7E6E93A82E23A47B3E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HFDEF6C3A8D45543A6AD2EE58,valid,True,True,True,True,True,False,True,[]
+wrong_size,rejected,HD16821B5B3E1A798B08B43BE,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H450C007E75F383F7F13E760A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,accepted,H22A16FAD0DB102FA7E803A34,review,True,True,True,True,True,True,False,['Suspicious price ratio: 7.3086']
+wrong_strength,rejected,H087A67CD1280BE4AE86FB3BC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,H03CEE8860611DAC72D3E8026,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HB9431B5C82681F5FECF6A004,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H333E555F1CBFD5A46B72B623,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,review,H903D5D7038DAD3B18A78DDEC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H435F5632410B26B9F482B647,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,H53BBD17B7952F9BA7021C176,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HB3A6FE6A4A38DDE227DBDD1D,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.2567']
+combined_noise,review,H6445F53727E9FDCC3E873EC1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,H6707EBD6C224366FFE2C2A3E,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,H2D5AC159EE22F8984C062925,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.2895']
+wrong_formulation,review,H6125544A19E7153D0FBDE6BE,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,HC7F2D93525459060B19844B9,valid,True,True,True,True,True,False,True,[]
+wrong_pack,accepted,HA1CE33F537B3A3A5838AF82D,review,True,True,True,True,True,True,False,['Suspicious price ratio: 3.1713']
+wrong_pack,review,HFAC90BF01A7283E66A4AAFE1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,HA250A66F2B9D7563E9DA43D8,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,review,H05C70677A71FCF6932675FDC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HAC89F38EA72C923098D11DE6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,HD2A73AB672B3784BFE9E044A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H05350927C5F363642121C7C5,valid,True,True,True,True,True,False,True,[]
+wrong_size,accepted,H8B2E251F4BD6A024FFB889D6,review,True,True,True,True,True,True,False,['Suspicious price ratio: 4.6684']
+identifier_conflict,review,HFEDD10829B42ADB8FED712B0,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,HE1DC67F0F922818A4038B107,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H8F2823A9316907804C30C9F2,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HC0BAE5CECBA6DF76AB6D6646,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,rejected,HD1E3BF9A02B648D72E529BC0,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H4E8DF82A054F6CB7B9D13D24,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,H38B5B23F951012961DFB727B,valid,True,True,True,True,True,False,True,[]
+wrong_size,accepted,H2AECB81B7CF18432ECBCB452,review,True,True,True,True,True,True,False,['Suspicious price ratio: 12.0549']
+wrong_strength,rejected,HFA784A3560F282E1C0E728F1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H757A4C481DBA6EA9BCB51E6E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,H26CC34BAFA27ED1EE6ECE81F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HD40E1AA762133265E339B2D7,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,H2784FDBA05BE1EEA331F9118,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H2EC0CE0B13EFA146433FFDD5,valid,True,True,True,True,True,False,True,[]
+wrong_size,accepted,HCB50490B0EB78D221E235605,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,H23DD977DF675C65F4BFA850C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HAB4530B7E56145B001BA1242,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,HB68A987AF0B567A88FBA8822,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H1BF39663FBE50BE22843F9C6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HC95567FCCBB7A3EA146CF4CB,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,H87018AA897E65CEDCFFD8F81,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.0884']
+wrong_pack,accepted,HD5C050F2B65CFDE4471145B7,review,True,True,True,True,True,True,False,['Suspicious price ratio: 9.3724']
+combined_noise,accepted,H28FAA0812B213E6BA0CA8C47,valid,True,True,True,True,True,False,True,[]
+wrong_strength,rejected,HB5943856DA5925299E162F05,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,HBCF83BCF647DC778D63BFB46,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H5D829825A99980426594FAF6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HD621E300D68E296BB03DA4B6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H247B9863F1EB70C3A3574916,valid,True,True,True,True,True,False,True,[]
+wrong_strength,rejected,HC45E40C7CB70C70AD222BF08,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HB95A0021F5F7F047A6FACC6B,valid,True,True,True,True,True,False,True,[]
+wrong_pack,review,H0B7C532FA8A28E228AC16D09,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,H384CC6B6AFE1C11775080AD9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,review,H0F658BC874EFBA9DA52EB451,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HFA17594B59BFA5AB6A837318,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,review,H68A4412FA477711D88542449,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,accepted,HECCF5065D9FBD4E2FA5E1880,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,HE0937FEB75EAB7689E8E8E67,valid,True,True,True,True,True,False,True,[]
+wrong_size,rejected,H485B36B529B58FEFFC45DA76,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HFBC7F9576DE232A4908E9E0C,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,H2D9950F0639B12E9E375619D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HB803912AE711ED157AB22FEC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HFDB6215D7E2887681C57221E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HFBB3C9EBDD43CDD399BA8509,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,HC13B3FD8B7B41EAA4A9A9633,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,HB6D3C597FE29AD31F494DABC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,rejected,HF920B3F4DD50BD93D30D6068,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H6686AF3664F8770367A8B6C6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H2E3B4BE74BDB6448B5BD6F39,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,rejected,HC0C64F2E8BB3D8EFCC4712CE,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,HAE4E1A357D9B9236A2784E30,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HB13C85E0795F82FA478A0CCD,valid,True,True,True,True,True,False,True,[]
+wrong_size,rejected,H3A8DB1B1CD7EFDD7323A4F73,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HFC706C4AE3E9E9D092E0045E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HFBA04D9ED446609EE9F7B31B,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,HBF3B28637BABBBFF57DD8046,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HCDD19B67CBE187C79FE77F5F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H2B8D7C34771BF2A25DA0DA04,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H39BF9D1CF5D3A4E6F449F35E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,review,HCA3CAB38E976038F68D757D2,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HFAA52CB8883581D09FE65B20,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HE864E71F3ADB3D9917FFB8F5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,HDA7FA565BDD44704CEC56BDD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HEF55FE4042E925A79D288A65,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,HB9A03F4EB7E1A2D1FF87F338,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,H343271607A6FAF2EA0210EF8,valid,True,True,True,True,True,False,True,[]
+wrong_size,review,HFD84C34B250F1E55E81887ED,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,review,HCC7462AD8C22F7EA959E3F4F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,rejected,HE67FE73DCC83F1FACC7D1015,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HA03CF121E1C4AA634EF4ABAC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HFD6B687848915A27FD1F79D1,valid,True,True,True,True,True,False,True,[]
+wrong_size,rejected,HBF21B2362666B371A3F297BD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,H9BCA1D636390348542EDD829,review,True,True,True,True,True,True,False,['Suspicious price ratio: 6.0599']
+wrong_strength,review,H16219B713297D40E765DE9CD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,H4A9502E2D48399832B919663,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H6B786088130C6A8A4277B40D,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,review,HE66EBB64F7F068A7986874D1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H2DA01C3A39CA9904BE5A9A8C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H5DB6946A14DD43BDF5ED222C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,H26CCD163D64B3F506EA7F07E,valid,True,True,True,True,True,False,True,[]
+wrong_size,rejected,HBF95BEE640D840E3C39F239D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HFF1BCEF1261321C10E18CC21,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,HC152625C5D03212773FCB750,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,H35E53991246A3BE58CAEEF90,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1384']
+wrong_size,rejected,H629E99F527D619D34C9E2FE9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,review,HC89D8B9F37B5F2279696D02D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,review,HE5E553118BA79D0C7CF4421E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,H1714FE0ED3961EBDD4F0D5C9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,H1077FD1CA981B6E0BD17EDA4,valid,True,True,True,True,True,False,True,[]
+wrong_pack,accepted,HC68DA26E77A777908B47D4CC,review,True,True,True,True,True,True,False,['Suspicious price ratio: 6.2065']
+wrong_strength,review,HF1391CD032E6C2C8E7BCE449,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,H34025C440A6CD62B8EBB9AAE,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H6AD8DB2BADA71B7CEA17046F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,HEBB060B997B346A741E38FAA,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,HBC5C493657BC7B9AC96A2DA1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,rejected,H6913259B70C99B4ACAB1558E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,accepted,H1FC38560896E3EA6F9BF6A17,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,HEA57CEFB4B77B2520F1F3D5B,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,rejected,H40CA790310120A54F64CF9C7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,review,H10F41282C269DA5D162AFDB7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,review,HC61CC8B048A971E67C5FC291,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H6DA47888B323642B60BB47CA,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H29F08C5B94F0D3C3071CD82F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H04630606715B5E4519C1793D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_strength,review,HA3F27A84A9CEA69675F1B86D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,H3C52B61E622CBFA9079D05F7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,accepted,H30F0EED2EB95E8C8BB10E68E,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,H25E15CFCA73477FB06EEC96E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HCAFF3D7C0BDBF73CFA38CB00,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,HB82274DBE824E210B675B454,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,HD1E5DB435DC02205CA661352,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,H3080F26A5FFCB63E6E0EE69D,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,HBE59DE5D77EB6BF20CDAE89D,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,HC91E1C02C4E3E779332D4373,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,rejected,H23F38DB2E519196C9F462355,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HFB415E7D54862AD3469AA788,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,LF27B512EA0FAAA7986B6B201,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+stale_deeplink,accepted,L7AF35455DAB32CD39C739B5E,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,LB659ED6B20AE34104175346B,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unit_conversion,accepted,L09B53D34D45D6768A44EA63F,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L9DE7568881903B950336D30E,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L88B462B40028CBA2EA82EF8D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L187A90AE21A9BBCAC3D423D8,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LBE59AE7CD5EFD7DAC03E6491,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LEA33324927477D29BC5D9BC5,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1544']
+missing_ean,accepted,L88F0CE904C79A85B3DCA54FA,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L38429D885A2C46DFD7AB9258,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,rejected,LAE65763EDC07FABB6CD85926,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L5C913447A3BEC3B38735C029,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,accepted,L511426EE0A71C4C1B8CF25FB,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L01C7A259A3BE35C79607F2B5,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1541']
+missing_ean,accepted,L6740C9AC58B0CBF204BA5126,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,L507F9454D50493DC2BDE845A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,L5E4098B64CDDA3857A64BA66,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L7FB0B0E375384514EF0981E8,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L99A9EB21C87370715D19E578,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+brand_variation,accepted,L2A15616B5EBCFBBE74609C9D,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LFE2E9D44DF1C5F510D64B751,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,L46A1CF6E53F884F5357F04E6,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LE80F06C0C0E40F7778045DB1,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1279']
+clean,accepted,LEF239658E0C50C2CDB14D101,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,L73E1333C8FEA0AEE69B3864B,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,LF53AD8291B22CC83A856C8BB,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L8DD625508DAF5D4E6FDC986E,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+brand_variation,accepted,L9A9629A645EF59D74943F582,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,LB0FE4A1FE5005992AF661B44,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+out_of_catalog,rejected,L93C6AEA7D84DDB7E50DDF968,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+combined_noise,accepted,HA074D9920C82F3B0ADD723CD,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H15626B5232E7372A15859C31,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HB6BEAF33608EBABB5F52EA37,valid,True,True,True,True,True,False,True,[]
+identifier_conflict,review,H1241A7B19BB651C7B052DCD8,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HD198B712E53BF9D0C089A08F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,H062961718B482342D87A482A,review,True,True,True,True,True,True,False,['Suspicious price ratio: 5.0816']
+wrong_size,accepted,HA69E476B6C325D20C8B6A54B,valid,True,True,True,True,True,False,True,[]
+wrong_pack,rejected,HAC50ABC75F2D7E81F5F74D90,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_pack,accepted,H5FD517906158D3DAD0333363,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,H26972DB975BF4278FFAEC9F7,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,H4EF50A1BE54F1F87BA81884B,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1838']
+wrong_pack,accepted,HFE3D61F57D1590A279E9FCD7,valid,True,True,True,True,True,False,True,[]
+wrong_formulation,accepted,HFD8B26C77A4333F88AB15EF7,review,True,True,True,True,True,True,False,['Suspicious price ratio: 3.1111']
+combined_noise,accepted,HD4B802927E30E69C963E8E98,valid,True,True,True,True,True,False,True,[]
+wrong_size,accepted,HFDE83554217C6358B5978F74,review,True,True,True,True,True,True,False,['Suspicious price ratio: 3.0284']
+wrong_size,rejected,H234FD388DDE6E4867EC45D36,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_size,accepted,H284794EA723A2AC280305782,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,H2B26244A49B56E414BF31B34,valid,True,True,True,True,True,False,True,[]
+wrong_strength,review,H7C18BDE4BC5275DD3ED138E6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+identifier_conflict,review,HC450BD6D0D834509C23BEDC3,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+wrong_formulation,accepted,HFC0E731265CC91AD9F3E1E14,valid,True,True,True,True,True,False,True,[]
+combined_noise,accepted,H370CF1F270D370CF024E242B,valid,True,True,True,True,True,False,True,[]
+wrong_size,accepted,H6AC1E935A088DFD01AE2B7CC,valid,True,True,True,True,True,False,True,[]
+wrong_strength,rejected,HCE50C35C94447B5577DD3154,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,LE3D54A5EB0E39238773F8231,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+abbreviated_title,review,LA5ADC0FCE93CD2EB054C303B,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,L46DAF3ECB9EEF816DF7C610F,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LCDE62A9EFF623AC7B71DF85C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,LA4B647CB22232E4CE3EA6D96,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,LEFF3C943BC5C6EBEED49F957,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,LCC63CDBB9A29587DEFFA09B7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L56096B5D2161F6DE739717B4,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L1E2E9F428CA79F8290827D7A,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1503']
+pack_variation,accepted,L72DCDB4ECBB8A82B06533928,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L2F05F11967BEADA438E196F8,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L791D57D9E1C4379AC2D2615F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,L7849291527D0D8C7D4D128C9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+clean,accepted,LD0E939B1A076D9E0502E6F04,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L54501251741772786CE0514C,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L6FE128F73232BA3B3CB355DF,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,LC687ECB3748D66FB46948D4D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+clean,accepted,L50F450F38F92A53C7391BC89,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L92C55DB2714F5AD162F4DD86,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L1DD7047A15ED3D62FA61BD93,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+clean,accepted,L134D4FCA07D87014ECFC8A10,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L7B4F20AF4BD35FD7E9F3A0B5,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L72F08E6B9256DBBFFCF982E3,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unit_conversion,accepted,LC3B291BBBADEA8B3281E47D4,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L393217ACB25A543216A3ED1C,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1433']
+stale_deeplink,accepted,L1DA1CEE70A6EDE17E87861D9,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L1780E253D150A702D9FD935A,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+clean,accepted,LD7C7B89C72869ED81B37781C,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LEF653A480DD97A9F4659E827,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1302']
+out_of_catalog,review,L9A6616B56ABB32F1902339F5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L4945FADB57765CB955BC8249,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+abbreviated_title,review,L8FACD0466297C9DD3AC90BA5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,L13CCEAA3160CF13C4C0E9D97,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,L495676A88C99B5D2A16FBED9,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,rejected,L34F6C786797BBC1402D925F1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,LA9A95298AB780C7A84EFF4D6,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L5232C8998B33C50D4622E2D9,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L0DF04D84AB1BE2ED25E2AD65,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L528C6C7794FA166F26A00CF4,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LB3112D8A69854D5238C8605A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,LD44C197376ECB07625E11155,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+price_anomaly,accepted,L7ED5B4F859DF6E9CEF110849,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1371']
+stale_deeplink,accepted,L7CA7D59927ECF1E156D0A744,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+out_of_catalog,rejected,LA74C1A6B06725731B4E815B2,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L66710DC6A0ABBCF6A3E1701E,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,review,L91344652D1FAC23ACCD07901,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,LF734B52EBA6A9F8A012AF277,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,LA69E421B511CE0B51CA61A7E,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+stale_deeplink,accepted,L5CF9D174C988A90306FDA4EF,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+incorrect_ean,review,LCDEECF6963644F1BCA3FB279,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L121047AA0E4302A3CFCAB68C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,L37AD4A32F13A71985947C5F5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,L44C4937D2EF2335FFA30FD03,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L68CCC636F348347120D11C91,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L6DCB99F74CCB4425CA1AA829,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+clean,accepted,L6B3EC07E75D760BF1FBD4161,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L169AF4D84A1585138BDD2663,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L13451C3D8A004F3F84F463A6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L548120A1AAAE4EC977B24792,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,LCEABABD80AD2D5412BB591D0,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L7FF2D298978B5FDEE19F4697,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,LD97F118AE72957E8331E9BED,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L92A71B45A4DABF434FE54068,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+out_of_catalog,review,LF99B6904EB0087D77876DE82,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+price_anomaly,accepted,L9C622636CE612FC7D7E0B814,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1700']
+incorrect_ean,review,LA4B22D8E69903B7DA9A0F187,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L83D43ADD2206E221EFCB2537,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L4F4335A48038E8B18710D484,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+incorrect_ean,review,LAB775F64985DBD65DE82C254,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+clean,accepted,L3B0E4613D73C954364EC432E,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L24FEEB7F7B667A3F4C16DE48,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1280']
+abbreviated_title,review,L50CAFDB709B914AC8738AAAD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+price_anomaly,accepted,L2A103D3F68682B9532F599B8,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1441']
+clean,accepted,L6E5AF8E45598174C372E80E4,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L1E3C1F17197CC344AF9CC6C7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,L5A7E709A78DCC366EA18A244,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L9E88D0B8816E6C78E8F6AC8C,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L843357C62AF767F1C0E6A79C,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LF31F7EBC86EB530AE1B0177E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,LB847948056FAF4BA751820F7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,LAC487767533545578DFBA5F9,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+brand_variation,accepted,L8BBD51B662D8582918D63F3E,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L0E8569ED8AC2CE1A5E14CA9D,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1649']
+stale_deeplink,accepted,L47AAC8E3B82307B47DF996E0,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,L53496EF1CB77F4220FA73A12,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1512']
+clean,accepted,L5A5B0498A08748B19E8BD39C,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,LB12200E4BD15BF246DDC619D,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L6667C226B870006E6E2BC26C,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1525']
+abbreviated_title,accepted,LAAA1B5A950AE6D88D220BB2F,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L9390A4FD690E0226B51F3C91,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+abbreviated_title,accepted,L1DCF9B2B52458B339620267F,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L76B1B8B4FD9E27EEB15C5B40,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L25FE0B1B5B28BA0E2406E33D,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1309']
+unit_conversion,accepted,L7FACD9E2085E8CDB55154F57,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L41F3A67D166E74B2706270C9,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,L55136639CE100C3BFFE32A68,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L9B58774F53524B883C294738,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L4ABCC3078708131C69CA8101,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L5AEC451E5DF2C97172D4B709,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LBA5865C1F8A227F530957F6D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,L9615CB14FE86C74192298518,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+abbreviated_title,review,LEF587626A07726B0E2B8C6CE,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,L644F22847EAA7338F29FE8F0,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L71C264F9A399FB705075B0E8,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,L0EE63C4D6ACF76641B47B4E2,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LAC10D366A108B7A83DDD1206,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,review,LD6A3B82515A05096E38C1DFA,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,L29E7630EB9CC275F7098DB6A,valid,True,True,True,True,True,False,True,[]
+missing_ean,review,LC6504F0B72E26EB0B6D00974,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L543E600A0357A26A1C80D36C,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L485D929BC1F78F3FCE5984B5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L091DFD79D6F8AA4C94B709F5,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L991767FC9A8B14C33B3A52F2,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LC22E17B022CDA5377E09AEA2,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L2BD218D196701D49CB408EBA,valid,True,True,True,True,True,False,True,[]
+clean,accepted,LE56F1C276605A40E94802728,valid,True,True,True,True,True,False,True,[]
+missing_ean,review,L0C2C9BCFBCA599E5BAE1FD60,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,LED73B8EE8745CA2C0DC3DEF0,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,L957357E4881DE5D2C411FADC,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,LE250FACB1063F67E2A5BC074,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LBF3EADCD23A52124030C904A,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L2E7F55A972D0FE64458BAE9A,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L6C247B000FB115EE1F9B40D5,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+brand_variation,accepted,L4D40B140E0B97228667BBE89,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L39B772B7CB124D94D0265132,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,rejected,L0F7C6A309AAE55B026C2AC89,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,LC42FF6CF7F7C6FCEE277383E,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,accepted,LE61F86A5498F68EF2CFF8F8E,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L34ACEA2ACEF8111A84B42F09,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L9BDA086022197613F937D92A,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,LAA10143213091C8509D31FF6,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LFB3F31099BDE65001607335B,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1695']
+incorrect_ean,review,LFEF0708CC6682D244127B720,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L0847B95DAFC4D0A4A094F391,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L3BA18912A1432CDDE8D418B2,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,accepted,LC23EFC82424242F5B59A183F,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LF2F66720175921F7F366BB9C,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1435']
+missing_ean,accepted,L1C8A3F87F583EE6DBB32CE0F,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LA530AE6FFAC9BD591B9E2CE1,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,LCA4DB38057929BD2B1551ABC,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+brand_variation,accepted,LC4F103FAF3CA7920B9C53F4F,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L7A73A1F08134F608A593F76B,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L283D78616CA0100D29178071,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,L4EE6CF46664440AB1A437D66,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,L8718C1FCC128824283159AF0,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+incorrect_ean,review,L88A428760657354AD64CEB3A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L436D981507CE1B1530930738,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,L4422BEC98F2B451BB2D7AF3E,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L9F7F5965938FC0B31D746068,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,LB4F212468B062362E605C6F9,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L4CE258976F5941223CC81240,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,accepted,L954B072D79E126D38BDA72E2,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L1C5462252B525BFE4591D519,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+stale_deeplink,accepted,LE2CBE9B681C5D1337AF7EC5A,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,review,L7660C60097EDA363CBDF7131,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,LAB9A42CA9489331B9E9A405F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L16C9E57B6ECB4DBF5C366D32,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+incorrect_ean,review,LC78C36EFFA4F558317EDB683,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,LE6ADA576FD014BDE7DADF563,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LC6E4E9894D04DAF6E6F29ADB,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1716']
+unit_conversion,accepted,L66955FD65B08E3BF80A2B55D,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L8243D30DDE36B90B316E15EA,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L3B1B137AC7D64EF943CAF282,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,LA443B513011E2B2DB65E817C,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,L53B3A96DDE0C5602F667FE3C,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1299']
+incorrect_ean,review,L9DCE6C1B8A44D73FE46978B7,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,L170E737D20D0D8B54066A7DB,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,LCE0AA8D64CBE56F41CA7F928,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,L0B5160D8906C7BE877EF1E9D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,L63539CC4032108A83B4D59BB,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L6B954FFF7D2CB24332361DF9,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L898CA93415E79030195F06CB,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,L34B667BF2C632C3B7D995443,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1716']
+clean,accepted,LD7FB738DFBD84E4204B512FE,valid,True,True,True,True,True,False,True,[]
+clean,accepted,LB38362141BFF4F02BBCEAFF7,valid,True,True,True,True,True,False,True,[]
+clean,accepted,LBB9CFE1F90D627613F21CCD3,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L5FE970276329764448DFF120,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L929468B34F081A46CC02943B,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L3492D90CB2A900E9007B793D,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1495']
+brand_variation,accepted,LCABD7FACCB632616656E0CBF,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L92945D4C7B6F3194360A78EF,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+abbreviated_title,review,L299BFB143C54B285288192DC,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L090213ED2ADFB2997F06985C,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LB551A3D0FB5805BB78604A2A,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1626']
+clean,accepted,L7E5424B0A5461987D3369853,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L5546E51DE7A0CE9AE14A777C,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L148B9B913029BA8E28941C9E,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,LB925A70FB6E5B5C485A780E6,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+missing_ean,accepted,L9272AFC9FE17BB3FFCC25F83,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,rejected,LCFC5198D8CA6CECF53419653,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,LBB08C7BEB828139A9564DF11,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LB9C2F891DBEE3C078BD4622A,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1706']
+stale_deeplink,accepted,LA4D465D8DFD0387A2093291B,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,accepted,LD9B377C31F634CF33557C63E,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L9288F626C7DD8AEBA1A2B18D,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LFEB4AA017FF95AF7E3087D2A,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1636']
+price_anomaly,accepted,L40B7B6157F73588A4ACA53CD,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1290']
+missing_ean,accepted,L4E24B19EC0CA47A7A6156706,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L36A9EC386FBD8A8DFC61D76C,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,L7692CEB7DA8CE3F937B6FD84,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L1CFBEB014EA657748DAB29CC,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+unit_conversion,accepted,LFA0A20956CCFD3A6F338A1FD,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LDD7F06D5ACB671C9928304F6,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,LE8022FE26D6FDF3F3A602BC5,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,L2615E520795D1A245D475B43,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1691']
+out_of_catalog,rejected,L153505B92C3E8482E065748B,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,rejected,L27BDE677BFF48C524C22F5EB,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,LA4FC40E6E829D3D3A77C4761,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L8424A93FBB14E57C9DB0F818,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L8173ED31B529BD3EA2ADAD8D,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,rejected,L6E2DB076BA280F3AC8D5100A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,LB5C38B2313F3EFA63BAD0B88,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L9F69BA57F35084673E14697F,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,LAE825A38787930105F9E8DFD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,rejected,L28542C2D815FEC6845D77A41,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,LA880E6E6A78F9E1961A33B5F,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,rejected,LD2DCD5BB97AD2F05504F8321,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+price_anomaly,accepted,L0634F909480D4292EE6FABFE,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1419']
+pack_variation,accepted,L20B41DBAA133086E31346366,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,LFF2EE6085DD3A133EDF5CE5E,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+clean,accepted,LD8CE15A4D9D170AF4EDFB2A1,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L2BF144005918DDA9BA7DB48C,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L0A6606E12DCB588FB5CB3755,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L48CAFB939DE07B62C394BB5E,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+missing_ean,accepted,L92AD57767BEF41B43BEBFBF0,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L2685C20A76988D7ADFFB7528,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+out_of_catalog,review,L226F7769DD8FB848922192E0,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L4ACD4C5AAC996B877848BEF1,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,LD51F1041BFD64268B61F4F6F,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,LD405D40FC44E2520C1E969CF,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L46271B96160A422CE5E11A92,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+incorrect_ean,review,L16C4FB8A7BB869595E6AAA2A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L57A039D2F857F737E12EBF9D,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,LFB735287AF4F738F1041B2F6,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1725']
+unit_conversion,accepted,L217859513FBC6A36FFBB831C,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L1993BA38C7536AC9DAB25DB2,valid,True,True,True,True,True,False,True,[]
+clean,accepted,LA5A72214152416891CCD6975,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L4BF7B9E2B8AF0A51001040F9,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L9DB0643B89D6B23C80433E14,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unit_conversion,accepted,L53734FA7234679F7E092B725,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,L97ABBB09B05634F9A9DDA9EE,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L59168533FC7E884C58DFFD5B,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,LF994DC4C56A83D35CDDA9F26,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,LEE197E9AB8D21309A65BD22C,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,LC771A15E62B2ED31203F8095,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L431D77B9716846BB9A91C766,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L1977368E4D158DBE783CE293,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,LC8284B809A672A2D3E7C41F8,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L9A67F60E12BEC8BC82032FBD,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+pack_variation,accepted,L55616B4CA5DBC1326C5F56DA,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L2F63887B3848EAA2AD2A7F4C,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,review,LA59A8408E183DFA82EA437FB,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,LED4F41D4BF9CBBCA11513A51,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L9D7D766B8D444F63006580BC,valid,True,True,True,True,True,False,True,[]
+abbreviated_title,accepted,LE7C07DBE15B4A774A31A3D91,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L2C6D1CFA629869E0C897FFB2,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,L8332D2DC93812B460B4FC065,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,LF938979C95E2A290E0F7B361,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L875DCB521C408D4EE6562AF4,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,L5BD1F9F375D0F640859A7799,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1321']
+out_of_catalog,review,L4DC2BEF0179F1775B55F647D,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,L1D9E40A1A4BCC130F2804755,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,LB686CD16EEF97E5BC2D70ACF,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L2885004280068AB772F818FF,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unavailable,accepted,L1000AB0426F49732B1720DBD,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,LEE05D8CAA1581EDBA7D88C99,valid,True,True,True,True,True,False,True,[]
+unit_conversion,accepted,L41F01030B2CB7FCCF68573B7,valid,True,True,True,True,True,False,True,[]
+missing_ean,accepted,L6AA10462149D72C7AE273743,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L683059EE6448F7CAB67F1CFA,valid,True,True,True,True,True,False,True,[]
+brand_variation,accepted,L62AC66B3E158A404E09651CC,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,L0E12A493C6ECB1073E2107B0,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+abbreviated_title,review,L5FF19033DB03956A9CEAAF97,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+stale_deeplink,accepted,L0E1F9BBD90D260BA4633D969,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+clean,accepted,LA1C98EB91BD0061B8CE4EED6,valid,True,True,True,True,True,False,True,[]
+price_anomaly,accepted,LA2E3A229F00D97C0BC4F8999,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1482']
+unit_conversion,accepted,L874F5EF7E1B0503CA194DA89,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,LA9E398379B29970E42940243,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,L86F2508998C192543FDC160F,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+brand_variation,accepted,L4BD05E2D12FF3121096146C8,valid,True,True,True,True,True,False,True,[]
+unavailable,accepted,L9322FC5918E8690E491BF0FA,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+unit_conversion,accepted,LF53595DC995862E8D224873E,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L06F1F327EF284B3A8610316B,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+out_of_catalog,rejected,L42DE4D29A8331CF6C637D0A5,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+clean,accepted,L458AE667BFA3E0FBCFB18CFC,valid,True,True,True,True,True,False,True,[]
+pack_variation,accepted,L0865FCD348BF8721FB3EC714,valid,True,True,True,True,True,False,True,[]
+out_of_catalog,review,L7C0EF6970E9B608BD4E1DB2E,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unavailable,accepted,LE87BBC9EC2580453308491A9,invalid,True,False,False,True,True,False,False,"['Competitor product unavailable', 'Missing or invalid competitor price']"
+pack_variation,accepted,L73762194E719D635C0A71BAF,valid,True,True,True,True,True,False,True,[]
+incorrect_ean,review,L5C12062CCAE02FA9DA2C9859,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+clean,accepted,L596126349162E2B008437FCD,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L107B6B41D27EA09BFFF09E71,valid,True,True,True,True,True,False,True,[]
+clean,accepted,L347633D5D022BE12DE1E2FCD,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,L7F3E9906887135920743EE58,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+price_anomaly,accepted,LA2E63117464964E1A64534D7,review,True,True,True,True,True,True,False,['Suspicious price ratio: 0.1619']
+out_of_catalog,review,LFEDCFAFC3874ED6BF385117C,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"
+unit_conversion,accepted,L7CBB4E61FB06A5006064D22D,valid,True,True,True,True,True,False,True,[]
+clean,accepted,LC76C14A8FEFD454EE8C1BE68,valid,True,True,True,True,True,False,True,[]
+stale_deeplink,accepted,LCD0D82089C445A9C479136F0,invalid,False,False,False,True,True,False,False,"['Invalid deeplink or unsuccessful HTTP status', 'Competitor product unavailable', 'Missing or invalid competitor price']"
+out_of_catalog,review,LF516597D2A9B10FB12F3480A,review,True,True,True,True,False,False,False,"['Product identity not verified', 'Valid reference price unavailable']"

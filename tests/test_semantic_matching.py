@@ -34,7 +34,7 @@ def product():
 
     return {
         "product_id": "P001",
-        "product_name": "DermaNova Cream 100 ml",
+        "product_name": "DermaNova Skincare Series 1 Cream 100 ml",
         "brand": "DermaNova",
         "product_family": "Skincare Series 1",
         "product_form": "Cream",
@@ -107,6 +107,7 @@ def extractor(attributes):
 
     instance.extract.return_value = SimpleNamespace(
         attributes=attributes,
+        status="success",
         requires_review=False,
         review_reasons=[],
     )
@@ -507,7 +508,7 @@ def test_hybrid_accepts_correct_product(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "accepted"
     assert result.matched_product_id == "P001"
@@ -526,7 +527,7 @@ def test_hybrid_rejects_wrong_size(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "rejected"
     assert result.matched_product_id is None
@@ -554,7 +555,7 @@ def test_hybrid_selects_lower_ranked_identity(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "accepted"
     assert result.matched_product_id == "P001"
@@ -564,6 +565,7 @@ def test_hybrid_extraction_review(
     extractor, engine, store, product
 ):
 
+    extractor.extract.return_value.status = "partial"
     extractor.extract.return_value.requires_review = True
 
     extractor.extract.return_value.review_reasons = [
@@ -579,7 +581,7 @@ def test_hybrid_extraction_review(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "review"
     assert result.matched_product_id is None
@@ -609,7 +611,7 @@ def test_hybrid_missing_attributes(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream")
+    result = matcher.match("DermaNova Skincare Series 1 Cream")
 
     assert result.status == "review"
     assert result.matched_product_id is None
@@ -628,7 +630,7 @@ def test_hybrid_low_similarity(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "review"
     assert result.matched_product_id is None
@@ -655,7 +657,7 @@ def test_hybrid_multiple_verified_products(
         extractor, engine, store
     )
 
-    result = matcher.match("DermaNova Cream 100 ml")
+    result = matcher.match("DermaNova Skincare Series 1 Cream 100 ml")
 
     assert result.status == "review"
     assert result.matched_product_id is None
@@ -675,7 +677,7 @@ def test_hybrid_correct_ean(
     )
 
     result = matcher.match(
-        "DermaNova Cream 100 ml",
+        "DermaNova Skincare Series 1 Cream 100 ml",
         raw_ean=product["ean"],
     )
 
@@ -707,7 +709,7 @@ def test_hybrid_ean_conflict(
     )
 
     result = matcher.match(
-        "DermaNova Cream 100 ml",
+        "DermaNova Skincare Series 1 Cream 100 ml",
         raw_ean=wrong["ean"],
     )
 
@@ -730,7 +732,7 @@ def test_hybrid_invalid_ean(
     )
 
     result = matcher.match(
-        "DermaNova Cream 100 ml",
+        "DermaNova Skincare Series 1 Cream 100 ml",
         raw_ean="INVALID",
     )
 
@@ -790,3 +792,16 @@ def test_ean_validation(ean, expected):
     assert HybridProductMatcher.normalize_ean(
         ean
     ) == expected
+
+@pytest.mark.parametrize("title", [
+    "DermaNova Cream 100 ml",
+    "DermaNova Skincare Series 1 Cream 100 ml External Edition",
+])
+def test_hybrid_unsupported_source_identity(extractor, engine, store, product, title):
+    store.upsert_products([product], [[1.0, 0.0, 0.0]])
+    matcher = make_matcher(extractor, engine, store)
+    result = matcher.match(title)
+    assert result.status == "review"
+    assert result.matched_product_id is None
+    assert result.source_verification is not None
+    assert not result.source_verification.passed
