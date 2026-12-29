@@ -785,7 +785,15 @@ business logic, AI orchestration and persistence.
 The local demonstration runs on bundled synthetic snapshots. No Databricks
 account, paid LLM API, employer data or cloud server is needed.
 
-### Option A — Docker (recommended for reviewers)
+### Option A — Streamlit Community Cloud (no local installation)
+
+The lightweight cloud demo uses the original pricing and approval services,
+recorded synthetic benchmark and optional hosted agent. No setup is required
+for visitors. See [cloud deployment instructions](cloud/README.md).
+The default cloud mode does not run live LLM inference or persist approvals
+between browser sessions.
+
+### Option B — Docker (full local demonstration)
 
 Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 on macOS or Windows, or Docker Engine with Compose v2 on Linux.
@@ -808,7 +816,7 @@ authentication, coverage and disabled price execution.
 Allow time and network access for the initial image and model downloads.
 For comfortable CPU-only use, allow approximately 16 GB of host RAM and
 25 GB free disk space (planning estimates; actual requirements vary).
-On Apple Silicon, Option B may be faster because native Ollama can use Metal.
+On Apple Silicon, Option C may be faster because native Ollama can use Metal.
 The Python dependency versions are locked; Docker base images and Ollama
 model tags can change. This demo uses a single inference worker.
 
@@ -831,7 +839,7 @@ in a Git-ignored file. Docker volumes retain models, policy vectors and
 approval/audit data between runs. This is a local demo, not a public service;
 each reviewer has their own local instance.
 
-### Option B — Native Python and Ollama
+### Option C — Native Python and Ollama
 
 Install Python 3.12, uv, Ollama, Bash and curl. Start Ollama and run:
 
@@ -847,8 +855,8 @@ Open http://127.0.0.1:8501. The native API listens at
 http://127.0.0.1:8000; requests other than health require the API key.
 Press Ctrl+C to stop the native demo.
 
-The bundled data represents an evaluated synthetic snapshot, so neither
-quick-start option repeats the large simulation or matching benchmark.
+The bundled data represents an evaluated synthetic snapshot, so none of the
+quick-start options repeats the large simulation or matching benchmark.
 
 ---
 
@@ -985,6 +993,9 @@ commercial-intelligence-platform/
 ├── app/
 │   └── streamlit_app.py
 ├── benchmarks/
+├── cloud/
+│   ├── streamlit_app.py
+│   └── requirements.txt
 ├── configs/
 │   ├── pricing/
 │   ├── simulation.yaml
@@ -1119,8 +1130,10 @@ Approval records persist locally in SQLite.
 The audit trail is transactional but is not a
 tamper-proof enterprise audit system.
 
-The application should not be exposed publicly
-without additional security and operational controls.
+The full local application should not be exposed publicly
+without additional security and operational controls. The separate cloud
+demo isolates temporary approvals per browser session and disables live AI
+by default; it is not an enterprise deployment.
 
 ---
 

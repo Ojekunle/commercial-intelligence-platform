@@ -119,6 +119,7 @@ class PricingAgent:
         policy_retriever: PricingPolicyRetriever,
         model_name: str = "qwen2.5:3b",
         max_tool_rounds: int = 6,
+        chat_model=None,
     ):
 
         if max_tool_rounds < 1:
@@ -137,14 +138,17 @@ class PricingAgent:
             policy_retriever,
         )
 
-        self.model = ChatOllama(
-            base_url=get_ollama_base_url(),
-            model=model_name,
-            temperature=0,
-            num_predict=512,
-        ).bind_tools(
-            self.tools
-        )
+        # Preserve the local Ollama default; cloud callers can inject
+        # a compatible tool-calling chat model.
+        if chat_model is None:
+            chat_model = ChatOllama(
+                base_url=get_ollama_base_url(),
+                model=model_name,
+                temperature=0,
+                num_predict=512,
+            )
+
+        self.model = chat_model.bind_tools(self.tools)
 
         builder = StateGraph(MessagesState)
 

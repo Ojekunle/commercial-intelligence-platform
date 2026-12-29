@@ -11,3 +11,6 @@ data/
 artifacts/
 mlruns/
 *.egg-info/
+
+.venv-cloud/
+.streamlit/secrets.toml
