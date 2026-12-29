@@ -8,16 +8,24 @@ from commercial_intelligence.extraction.reconciliation import (
     HybridProductExtractor,
     ReconciliationResult,
 )
+
 from commercial_intelligence.matching.embeddings import (
     ProductEmbeddingEngine,
 )
+
 from commercial_intelligence.matching.vector_store import (
     ProductCandidate,
     ProductVectorStore,
 )
+
 from commercial_intelligence.matching.verifier import (
     ProductIdentityVerifier,
     VerificationResult,
+)
+
+from commercial_intelligence.matching.source_verifier import (
+    SourceIdentityVerifier,
+    SourceVerificationResult,
 )
 
 
@@ -39,6 +47,8 @@ class ProductMatchResult(BaseModel):
 
     extraction: ReconciliationResult | None = None
 
+    source_verification: SourceVerificationResult | None = None
+
     candidates: list[VerificationResult] = Field(
         default_factory=list
     )
@@ -50,6 +60,7 @@ class ProductMatchResult(BaseModel):
     )
 
     extraction_latency_ms: float = 0.0
+    source_verification_latency_ms: float = 0.0
     embedding_latency_ms: float = 0.0
     retrieval_latency_ms: float = 0.0
     verification_latency_ms: float = 0.0
@@ -67,6 +78,7 @@ class HybridProductMatcher:
         verifier: ProductIdentityVerifier | None = None,
         top_k: int = 10,
         min_similarity: float = 0.65,
+        source_verifier: SourceIdentityVerifier | None = None,
     ):
 
         if top_k <= 0:
@@ -81,7 +93,13 @@ class HybridProductMatcher:
         self.extractor = extractor
         self.embedding_engine = embedding_engine
         self.vector_store = vector_store
+
         self.verifier = verifier or ProductIdentityVerifier()
+
+        self.source_verifier = (
+            source_verifier or SourceIdentityVerifier()
+        )
+
         self.top_k = top_k
         self.min_similarity = min_similarity
 
@@ -217,6 +235,8 @@ class HybridProductMatcher:
 
         try:
 
+            # Stage 1: Product attribute extraction
+
             extraction_start = perf_counter()
 
             extraction = self.extractor.extract(
@@ -241,6 +261,31 @@ class HybridProductMatcher:
 
                 return result
 
+            # Stage 2: Independent source verification
+
+            source_start = perf_counter()
+
+            source_result = self.source_verifier.verify(
+                raw_title=raw_title,
+                attributes=extraction.attributes,
+            )
+
+            result.source_verification = source_result
+
+            result.source_verification_latency_ms = round(
+                (perf_counter() - source_start) * 1000,
+                3,
+            )
+
+            if not source_result.passed:
+
+                result.reasons.extend(
+                    source_result.reasons
+                    or ["Source identity verification failed"]
+                )
+
+            # Stage 3: Semantic query construction
+
             query = self.build_query_text(
                 raw_title,
                 extraction,
@@ -256,6 +301,8 @@ class HybridProductMatcher:
                 (perf_counter() - embedding_start) * 1000,
                 3,
             )
+
+            # Stage 4: Semantic and identifier retrieval
 
             retrieval_start = perf_counter()
 
@@ -293,6 +340,8 @@ class HybridProductMatcher:
                 3,
             )
 
+            # Stage 5: Deterministic identity verification
+
             verification_start = perf_counter()
 
             verified_results = [
@@ -321,6 +370,8 @@ class HybridProductMatcher:
                 for candidate in verified_results
                 if candidate.status == "review"
             ]
+
+            # Stage 6: Identifier conflict detection
 
             ean_ids = {
                 candidate.product_id
@@ -365,7 +416,16 @@ class HybridProductMatcher:
 
                 result.reasons.extend(
                     extraction.review_reasons
+                    or ["Extraction requires manual review"]
                 )
+
+            if extraction.status == "failed":
+
+                result.reasons.append(
+                    "Extraction reported failure"
+                )
+
+            # Stage 7: Controlled matching decision
 
             if len(verified) > 1:
 
