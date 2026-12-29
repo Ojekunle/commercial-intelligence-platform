@@ -1,3 +1,5 @@
+from commercial_intelligence.ollama_config import get_ollama_base_url
+
 import json
 from time import perf_counter
 
@@ -136,6 +138,7 @@ class PricingAgent:
         )
 
         self.model = ChatOllama(
+            base_url=get_ollama_base_url(),
             model=model_name,
             temperature=0,
             num_predict=512,

@@ -1,3 +1,5 @@
+from commercial_intelligence.ollama_config import get_ollama_base_url
+
 from time import perf_counter
 
 import numpy as np
@@ -22,7 +24,7 @@ class ProductEmbeddingEngine:
     def __init__(
         self,
         model_name: str = "bge-m3",
-        host: str = "http://localhost:11434",
+        host: str | None = None,
         dimensions: int = 1024,
         batch_size: int = 32,
         timeout: float = 120.0,
@@ -46,7 +48,7 @@ class ProductEmbeddingEngine:
             client
             if client is not None
             else Client(
-                host=host,
+                host=host or get_ollama_base_url(),
                 timeout=timeout,
             )
         )

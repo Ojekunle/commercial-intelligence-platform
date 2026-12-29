@@ -1,3 +1,5 @@
+from commercial_intelligence.ollama_config import get_ollama_base_url
+
 from time import perf_counter
 from typing import Literal
 
@@ -52,7 +54,7 @@ class ProductAttributeExtractor:
     def __init__(
         self,
         model_name: str = "qwen2.5:3b",
-        host: str = "http://localhost:11434",
+        host: str | None = None,
         timeout: float = 120.0,
         max_retries: int = 1,
         client: Client | None = None,
@@ -75,7 +77,7 @@ class ProductAttributeExtractor:
             client
             if client is not None
             else Client(
-                host=host,
+                host=host or get_ollama_base_url(),
                 timeout=timeout,
             )
         )

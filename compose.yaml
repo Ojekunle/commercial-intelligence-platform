@@ -1,0 +1,33 @@
+services:
+  api:
+    image: commercial-intelligence-api:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+
+    volumes:
+      - governance_data:/app/artifacts/governance
+      - policy_vector_data:/app/artifacts/policy_qdrant
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  governance_data:
+  policy_vector_data:
